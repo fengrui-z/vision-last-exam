@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/art-sculpture-chirality-001"
+version = "0.1.0"
+description = "Distinguish rotations from reflections across eight pairs of marbled sculpture views."
+keywords = ["vle", "vision", "sculpture", "chirality", "3d-geometry"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D10 Arts & Media"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Original simulation"
+source_id = "vision-hard-bench-v7/coral_chiral_01"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 16
+image_resolution = "768x768"
+reward_rule = "All eight pair classifications must match exactly after lowercasing."
+
+[agent]
+timeout_sec = 5400
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "shared"
+user = "root"
